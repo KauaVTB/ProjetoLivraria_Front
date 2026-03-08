@@ -1,0 +1,91 @@
+@use '../../styles/variables' as *;
+
+main{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background-color: $cinzaFundo;
+    height: 100%;
+    gap: 100px;
+}
+
+section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    flex-grow: 1;
+
+}
+
+.form-section{
+    height: 100%;
+    flex-grow: 0.4;
+    background-color: $cinzaClaro;
+    padding: 0 35px;
+    gap: 34px;
+
+    button{
+        
+        width: 100%;
+        border-radius: 5px;
+        color: white;
+        background-color:  $roxoClaro;
+        font-size: 16px;
+        font-weight: 500;
+        border: none;
+        padding: 12px 24px;
+
+        &.secondaryBtn{
+            
+            background-color: $cinzaEscuro2;
+        }
+
+        &:disabled{
+            opacity: 0.8;
+        }
+    }
+}
+
+.divisoria{
+    width: 30rem;
+    height: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    div{
+        width: 100%;
+        height: 1px;
+        background-color: $cinzaEscuro;
+    }
+
+    form{
+        width: 100%;
+    }
+}
+
+.Esqueci-S{
+    width: 100%;
+    height: 2rem;
+    margin-top: -2rem;
+    display: flex;
+    justify-content: end;
+    text-decoration: underline;
+    span{
+    color: $cinzaEscuro2
+    
+
+}
+}

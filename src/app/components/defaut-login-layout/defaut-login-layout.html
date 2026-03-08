@@ -1,0 +1,23 @@
+<main>
+    <section class="form-section">
+        <h3>{{title}}</h3>
+        
+        <ng-content></ng-content>
+        <div class="Esqueci-S">
+        <span>Esqueci a senha</span>
+    </div>
+        <button class="primaryBtn" type="button" (click)="submit()" [disabled]="disablePrimaryBtn">{{ primaryBtnText }}</button>
+        <div class="divisoria">
+            <div></div>
+            <span>Ou</span>
+            <div></div>
+        </div>
+        <button class="secondaryBtn" type="button" (click)="navigate()">{{ secondaryBtnText }}</button>
+
+    </section>
+
+    <section class="main-section">
+        <h2>Sempre a melhor escolha</h2>
+        <img src="svg/library.svg" alt="">
+    </section>
+</main>

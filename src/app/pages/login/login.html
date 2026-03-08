@@ -1,0 +1,25 @@
+<app-defaut-login-layout
+  title="Login"
+  primaryBtnText="Login"
+  secondaryBtnText="Cadastre-se Agora"
+  (onSubmit)="submit()"
+  (onNavigate)="navigate()"
+  [disablePrimaryBtn]="!loginForm.valid"
+>
+  <form [formGroup]="loginForm">
+    <app-login-primary-input
+      inputId="username"
+      [control]="$any(loginForm.get('username'))"
+      placeholder="Usuario"
+      [label]="usernameLabel"
+    ></app-login-primary-input>
+
+    <app-login-primary-input
+      inputId="password"
+      [control]="$any(loginForm.get('password'))"
+      type="password"
+      placeholder="Senha"
+      [label]="passwordLabel"
+    ></app-login-primary-input>
+  </form>
+</app-defaut-login-layout>

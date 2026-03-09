@@ -1,0 +1,21 @@
+<p *ngIf="loading">Carregando...</p>
+<p *ngIf="erro">{{ erro }}</p>
+<p *ngIf="!loading && !erro && livros.length === 0">Nenhum livro encontrado.</p>
+
+<table *ngIf="!loading && !erro && livros.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Titulo</th>
+      <th>Autor</th>
+      <th>Preco</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let livro of livros">
+      <td>{{ livro.id }}</td>
+      <td>{{ livro.titulo }}</td>
+      <td>{{ livro.autor }}</td>
+    </tr>
+  </tbody>
+</table>

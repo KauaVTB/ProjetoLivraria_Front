@@ -1,0 +1,35 @@
+<header class="main-header">
+  <button
+    type="button"
+    class="menu-button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="isMenuOpen"
+    aria-label="Abrir menu principal"
+  >
+    <img
+      src="svg/menuHamburguer.svg"
+      alt=""
+      class="menu-icon"
+      [class.rotated]="isMenuOpen"
+    />
+  </button>
+
+  <h1 class="title">Livraria</h1>
+
+  <button type="button" class="logout-button" (click)="logout()">Sair</button>
+</header>
+
+<nav class="side-nav" [class.open]="isMenuOpen">
+  <a routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a>
+  <a routerLink="/livro" routerLinkActive="active" (click)="closeMenu()">Livro</a>
+  <a routerLink="/autor" routerLinkActive="active" (click)="closeMenu()">Autor</a>
+  <a routerLink="/clientes" routerLinkActive="active" (click)="closeMenu()">Clientes</a>
+  <a
+    *ngIf="isAdmin()"
+    routerLink="/admin"
+    routerLinkActive="active"
+    (click)="closeMenu()"
+  >
+    Admin
+  </a>
+</nav>

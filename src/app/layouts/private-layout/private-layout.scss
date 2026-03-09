@@ -1,0 +1,6 @@
+@use '../../styles/variables' as *;
+.content {
+  min-height: calc(100vh - 5rem);
+  padding: 1.5rem;
+  background-color: $cinzaFundo;
+}

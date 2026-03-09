@@ -1,0 +1,12 @@
+@use '../../styles/variables' as *;
+main{
+    display: flex;
+    
+
+    h1{
+        color: $roxoEscuro;
+        font-weight: 600;
+        margin-left: 4rem;  
+    }
+    
+}

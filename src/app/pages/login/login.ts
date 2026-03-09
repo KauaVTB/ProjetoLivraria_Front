@@ -33,12 +33,12 @@ export class Login {
     this.loginService
       .login(this.loginForm.value.username, this.loginForm.value.password)
       .subscribe({
-        next: () => this.toastService.success("Login realizado com sucesso"),
+        next: () => this.router.navigate(['/home']),
         error: () => this.toastService.error("Falha ao realizar login"),
       });
   }
 
   navigate(){
-    //this.router.navigate("/signup")
+    this.router.navigate(['/home']);
   }
 }

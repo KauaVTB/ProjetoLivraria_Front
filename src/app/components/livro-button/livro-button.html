@@ -1,0 +1,10 @@
+<button type="button" class="livro-toggle" (click)="toggle()">
+  <img src="/svg/expand.svg" alt="Abrir livros" [class.open]="isOpen">
+</button>
+
+<ul class="livros-list" *ngIf="isOpen">
+  <li *ngIf="livros.length === 0">Sem livros vinculados</li>
+  <li *ngFor="let livro of livros">
+    {{ typeof livro === 'string' ? livro : (livro.titulo ?? 'Sem titulo') }}
+  </li>
+</ul>

@@ -1,3 +1,47 @@
+@use '../../styles/variables' as *;
 h2 {
   margin-bottom: 0.5rem;
+}
+
+
+main{
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+
+}
+table{
+  width: 70%;
+  background-color: $cinzaClaro;
+  border-radius: 5px;
+
+}
+
+th{
+  background-color: $roxoClaro;
+  color: aliceblue;
+  
+}
+
+td{
+  text-align: center;
+}
+
+ thead tr th:first-child {
+  border-top-left-radius: 5px;
+}
+
+ thead tr th:last-child {
+  border-top-right-radius: 5px;
+}
+
+ tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 5px;
+}
+
+ tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 5px;
 }

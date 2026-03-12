@@ -1,0 +1,10 @@
+<button type="button" class="cliente-toggle" (click)="toggle()">
+  <img src="/svg/expand.svg" alt="Abrir clientes" [class.open]="isOpen">
+</button>
+
+<ul class="cliente-list" *ngIf="isOpen">
+  <li *ngIf="clientes.length === 0">Sem clientes vinculados</li>
+  <li *ngFor="let cliente of clientes">
+    {{ typeof cliente === 'string' ? cliente : (cliente.nome ?? 'Sem nome') }}
+  </li>
+</ul>

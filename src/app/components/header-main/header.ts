@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthSessionService } from '../../services/auth-session.service';
@@ -14,15 +14,18 @@ export class Header {
 
   constructor(
     private authSessionService: AuthSessionService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
+    this.cdr.detectChanges();
   }
 
   closeMenu(): void {
     this.isMenuOpen = false;
+    this.cdr.detectChanges();
   }
 
   isAdmin(): boolean {

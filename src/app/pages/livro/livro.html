@@ -1,3 +1,4 @@
+<main>
 <p *ngIf="loading">Carregando...</p>
 <p *ngIf="erro">{{ erro }}</p>
 <p *ngIf="!loading && !erro && livros.length === 0">Nenhum livro encontrado.</p>
@@ -8,7 +9,8 @@
       <th>ID</th>
       <th>Titulo</th>
       <th>Autor</th>
-      <th>Preco</th>
+      <th>Ano Publicação</th>
+      <th>Clientes</th>
     </tr>
   </thead>
   <tbody>
@@ -16,6 +18,9 @@
       <td>{{ livro.id }}</td>
       <td>{{ livro.titulo }}</td>
       <td>{{ livro.autor }}</td>
+      <td>{{ livro.anoPublicacao }}</td>
+      <td><app-cliente-button [clientes]="livro.clientes ?? []"></app-cliente-button></td>
     </tr>
   </tbody>
 </table>
+</main>

@@ -10,15 +10,28 @@ export class LivroService {
   findAll() {
     return this.http.get<Livro[] | { content?: Livro[] }>('http://localhost:8080/api/livros/findAll').pipe(
       map((response) => {
-        if (Array.isArray(response)) {
-          return response;
-        }
+        const list = Array.isArray(response)
+          ? response
+          : response?.content && Array.isArray(response.content)
+            ? response.content
+            : [];
 
-        if (response?.content && Array.isArray(response.content)) {
-          return response.content;
-        }
+        return list.map((livro) => {
+          const clientesFromSingular = Array.isArray(livro.cliente)
+            ? livro.cliente.map((nome) => ({ nome }))
+            : [];
+          const clientesFromPlural = Array.isArray(livro.clientes)
+            ? livro.clientes.map((item) => (typeof item === 'string' ? { nome: item } : item))
+            : [];
 
-        return [];
+          const mergedClientes =
+            clientesFromPlural.length > 0 ? clientesFromPlural : clientesFromSingular;
+
+          return {
+            ...livro,
+            clientes: mergedClientes,
+          };
+        });
       })
     );
   }

@@ -1,0 +1,21 @@
+.livro-toggle {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+img {
+  width: 2rem;
+  height: 2rem;
+  transition: transform 150ms ease;
+}
+
+img.open {
+  transform: rotate(90deg);
+}
+
+.livro-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1rem;
+}

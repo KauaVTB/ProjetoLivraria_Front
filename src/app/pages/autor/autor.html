@@ -1,2 +1,24 @@
-<h2>Pagina de Autores</h2>
-<p>Conteudo inicial. Personalize esta area com seu cadastro de autores.</p>
+ <main>
+<p *ngIf="loading">Carregando...</p>
+<p *ngIf="erro">{{ erro }}</p>
+<p *ngIf="!loading && !erro && autores.length === 0">Nenhum autor encontrado.</p>
+
+<table *ngIf="!loading && !erro && autores.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Livros</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let autor of autores">
+      <td>{{ autor.id }}</td>
+      <td>{{ autor.nome }}</td>
+      <td><app-livro-button [livros]="autor.livros ?? []"></app-livro-button></td>
+    </tr>
+  </tbody>
+</table>
+</main>
+

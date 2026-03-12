@@ -2,10 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { LivroService } from '../../services/livro-service';
 import { Livro as LivroModel } from '../../types/livros';
+import { ClienteButton } from "../../components/cliente-button/cliente-button";
 
 @Component({
   selector: 'app-livro',
-  imports: [CommonModule],
+  imports: [CommonModule, ClienteButton],
   templateUrl: './livro.html',
   styleUrl: './livro.scss',
 })

@@ -1,0 +1,39 @@
+<div class="modal-backdrop">
+  <div class="modal">
+    <header class="modal-header">
+      <h3>{{ mode === 'update' ? 'Alterar Livro' : 'Novo Livro' }}</h3>
+      <button type="button" class="close-button" (click)="closeModal()">x</button>
+    </header>
+
+    <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Titulo
+        <input type="text" formControlName="titulo" placeholder="Digite o titulo" />
+      </label>
+
+      <label>
+        Autor
+        <select formControlName="autorId">
+          <option value="">Selecione um autor</option>
+          <option *ngFor="let autor of autores" [value]="autor.id">{{ autor.nome }}</option>
+        </select>
+      </label>
+
+      <label>
+        Ano de publicacao
+        <select formControlName="anoPublicacao">
+          <option value="">Selecione o ano</option>
+          <option *ngFor="let ano of anos" [value]="ano">{{ ano }}</option>
+        </select>
+      </label>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <div class="modal-actions">
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Salvando...' : (mode === 'update' ? 'Alterar' : 'Criar') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

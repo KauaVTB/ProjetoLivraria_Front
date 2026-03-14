@@ -9,6 +9,18 @@ import { Autor } from "../types/autores";
 })
 export class AutorService {
   constructor (private http: HttpClient){}
+  create(payload: { nome: string; livros: number[] | null }) {
+      return this.http.post('http://localhost:8080/api/autores/create', payload, { responseType: 'text' });
+  }
+
+  update(id: number, payload: { nome: string; livros: number[] | null }) {
+      return this.http.put(`http://localhost:8080/api/autores/update/${id}`, payload, { responseType: 'text' });
+  }
+
+  delete(id: number) {
+      return this.http.delete(`http://localhost:8080/api/autores/delete/${id}`, { responseType: 'text' });
+  }
+
   findAll() {
       return this.http.get<Autor[] | { content?: Autor[] }>('http://localhost:8080/api/autores/findAll').pipe(
         map((response) => {

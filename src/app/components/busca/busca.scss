@@ -1,0 +1,23 @@
+@use '../../styles/variables' as *;
+.busca{
+    margin-top: -7.5rem;
+    margin-left: 23.46rem;
+    height: 4rem;
+    width: 15rem;
+    display: flex;
+    flex-direction: row;
+    background-color: $roxoClaro;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px 10px 0px 0px;
+
+    input{
+        height: 2rem;
+        border-radius: 4px 0px 0px 4px;
+        
+    }
+    button{
+        height: 2rem;
+        border-radius: 0px 4px 4px 0px;
+    }
+}

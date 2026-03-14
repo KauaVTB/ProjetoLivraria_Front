@@ -1,0 +1,103 @@
+<main>
+    <button type="button" class="close-container" (click)="closeContainer()">x</button>
+    <div class="panel-left">
+    <div class="menu-container">
+        <button class="menu-opcoes" (click)="setAction('criar')" [class.active]="action === 'criar'">
+            <p>Criar novos {{ opcao }}</p>
+        </button>
+
+                <button class="menu-opcoes" (click)="setAction('alterar')" [class.active]="action === 'alterar'">
+            <p>Alterar {{ opcao }}</p>
+        </button>
+
+        <button class="menu-opcoes" (click)="setAction('deletar')" [class.active]="action === 'deletar'">
+            <p>Deletar {{ opcao }}</p>
+        </button>
+    </div>
+    <app-busca
+          *ngIf="action === 'alterar' || action === 'deletar'"
+          (search)="findItemsByLabel($event)">
+        </app-busca>
+
+    <div class="info-panel">
+        
+
+        <app-create-livro
+          *ngIf="opcao === 'livros' && action === 'criar' && showCreateModal"
+          [mode]="'create'"
+          [livro]="null"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-livro>
+        <app-create-livro
+          *ngIf="opcao === 'livros' && action === 'alterar' && showCreateModal && selectedLivro"
+          [mode]="'update'"
+          [livro]="selectedLivro"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-livro>
+
+        <app-create-autor
+          *ngIf="opcao === 'autores' && action === 'criar' && showCreateModal"
+          [mode]="'create'"
+          [autor]="null"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-autor>
+        <app-create-autor
+          *ngIf="opcao === 'autores' && action === 'alterar' && showCreateModal && selectedAutor"
+          [mode]="'update'"
+          [autor]="selectedAutor"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-autor>
+
+        <app-create-cliente
+          *ngIf="opcao === 'clientes' && action === 'criar' && showCreateModal"
+          [mode]="'create'"
+          [cliente]="null"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-cliente>
+        <app-create-cliente
+          *ngIf="opcao === 'clientes' && action === 'alterar' && showCreateModal && selectedCliente"
+          [mode]="'update'"
+          [cliente]="selectedCliente"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-cliente>
+
+        <app-create-usuario
+          *ngIf="opcao === 'usuarios' && action === 'criar' && showCreateModal"
+          [mode]="'create'"
+          (close)="closeCreateModal()"
+          (created)="loadData()"
+        ></app-create-usuario>
+    </div>
+    </div>
+
+    <aside class="panel-right">
+      <p *ngIf="loading">Carregando dados...</p>
+      <p *ngIf="erro">{{ erro }}</p>
+      <p *ngIf="!loading && !erro && items.length === 0">Nenhum registro encontrado.</p>
+
+      <ul *ngIf="!loading && !erro && filteredItems.length > 0">
+          <li
+            *ngFor="let item of filteredItems"
+            (click)="onItemClick(item)"
+            [class.selected]="isSelected(item)">
+              {{ item.id ? item.id + ' - ' : '' }}{{ item.label }}
+          </li>
+      </ul>
+    </aside>
+
+    <div class="confirm-backdrop" *ngIf="showDeleteConfirm">
+      <div class="confirm-modal">
+        <p>Tem certeza que deseja deletar {{ opcao }}?</p>
+        <div class="confirm-actions">
+          <button type="button" (click)="confirmDelete()">Confirmar</button>
+          <button type="button" class="cancel" (click)="closeDeleteConfirm()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+</main>

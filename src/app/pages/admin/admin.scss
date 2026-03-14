@@ -1,3 +1,57 @@
-h2 {
-  margin-bottom: 0.5rem;
+@use '../../styles/variables' as *;
+main{
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  justify-content: center;
+  align-items: center;
+  justify-items: center;
 }
+
+
+.nome-pagina{
+margin-bottom: 0.5rem;
+  background-color: $roxoClaro;
+  color: aliceblue;
+  height: 5rem;
+  width: 40rem;
+  padding-left: 18rem;
+  margin-left: -15rem;
+  text-align: end;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.menu-container{
+  margin-top: 5rem;
+  background-color: $cinzaClaro;
+  width: 50%;
+  height: 15rem;
+  border-radius: 10px;
+  display: flex;
+    justify-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 4rem;
+  box-shadow:  10px 13px 35px 1px rgba(0,0,0,0.46)
+}
+
+.menu-opcoes{
+  width: 7rem;
+  height: 5rem;
+  border-radius: 15px;
+  background-image: linear-gradient(to left bottom, #41015e, #5f0684, #800eac, #a316d5, #c71eff);
+  color: white;
+  box-shadow: inset;
+  border: none;
+  cursor: pointer;
+
+}
+
+.menu-opcoes.active{
+  background-color: $roxoClaro;
+}
+
+

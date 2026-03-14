@@ -1,0 +1,87 @@
+@use '../../styles/variables' as *;
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+}
+
+.modal {
+  width: min(680px, 92vw);
+  background: $cinzaClaro;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  h3 {
+    margin: 0;
+    color: $roxoEscuro;
+  }
+}
+
+.close-button {
+  border: none;
+  background: transparent;
+  color: $cinzaEscuro2;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.modal-form {
+  display: grid;
+  gap: 1rem;
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    color: $cinzaEscuro2;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    height: 2.6rem;
+    border-radius: 10px;
+    border: 1px solid $cinzaEscuro;
+    padding: 0 0.75rem;
+    background: #fff;
+  }
+
+  select[multiple] {
+    height: auto;
+    min-height: 6rem;
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+
+  button {
+    background: $roxoClaro;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    cursor: pointer;
+  }
+}
+
+.error {
+  color: #c0392b;
+  margin: 0.25rem 0 0;
+}

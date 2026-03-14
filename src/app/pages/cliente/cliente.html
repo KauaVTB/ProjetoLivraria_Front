@@ -1,0 +1,25 @@
+ <main>
+<p *ngIf="loading">Carregando...</p>
+<p *ngIf="erro">{{ erro }}</p>
+<p *ngIf="!loading && !erro && clientes.length === 0">Nenhum cliente encontrado.</p>
+
+<table *ngIf="!loading && !erro && clientes.length > 0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>email</th>
+      <th>Livros Alugados</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let cliente of clientes">
+      <td>{{ cliente.id }}</td>
+      <td>{{ cliente.nome }}</td>
+      <td>{{ cliente.email }}</td>
+      <td><app-livro-button [livros]="cliente.livros ?? []"></app-livro-button></td>
+    </tr>
+  </tbody>
+</table>
+</main>

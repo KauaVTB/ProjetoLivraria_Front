@@ -2,15 +2,16 @@ import { HttpInterceptorFn } from '@angular/common/http';
 
 export const authTokenInterceptor: HttpInterceptorFn = (req, next) => {
   const token = sessionStorage.getItem('auth-token');
+  const normalizedToken =
+    token && token !== 'undefined' && token !== 'null' ? token.trim() : '';
 
-  // Do not attach Bearer token on auth endpoints.
-  if (!token || req.url.includes('/auth/login') || req.url.includes('/auth/register')) {
+  if (!normalizedToken || req.url.includes('/auth/login')) {
     return next(req);
   }
 
   const authReq = req.clone({
     setHeaders: {
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${normalizedToken}`,
     },
   });
 

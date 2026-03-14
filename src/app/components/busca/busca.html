@@ -1,0 +1,9 @@
+<div class="busca">
+  <input
+    type="text"
+    [(ngModel)]="term"
+    placeholder="Buscar por nome"
+    (keyup.enter)="submit()"
+  />
+  <button type="button" (click)="submit()">Buscar</button>
+</div>

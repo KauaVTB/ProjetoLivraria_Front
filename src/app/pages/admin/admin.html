@@ -1,2 +1,28 @@
+<div class="nome-pagina">
 <h2>Painel Administrativo</h2>
-<p>Area restrita para usuarios com role ADMIN.</p>
+</div>
+<main>
+<div class="menu-container">
+    <button class="menu-opcoes" (click)="setSection('livros')">
+        <h3>Livros</h3>
+    </button>
+
+    <button class="menu-opcoes" (click)="setSection('autores')">
+        <h3>Autores</h3>
+    </button>
+
+    <button class="menu-opcoes" (click)="setSection('clientes')">
+        <h3>Clientes</h3>
+    </button>
+
+    <button class="menu-opcoes" (click)="setSection('usuarios')">
+        <h3>Usuarios</h3>
+    </button>
+</div>
+
+<app-edit-container
+  *ngIf="showEditContainer"
+  [opcao]="activeSection"
+  (close)="closeEditContainer()"
+></app-edit-container>
+</main>

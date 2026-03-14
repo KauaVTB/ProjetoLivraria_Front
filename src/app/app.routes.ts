@@ -5,7 +5,7 @@ import { User } from './pages/user/user';
 import { Home } from './pages/home/home';
 import { Livro } from './pages/livro/livro';
 import { Autor } from './pages/autor/autor';
-import { Clientes } from './pages/clientes/clientes';
+import { Cliente } from './pages/cliente/cliente';
 import { Admin } from './pages/admin/admin';
 import { AdminGuard } from './services/admin-guard';
 import { PrivateLayout } from './layouts/private-layout/private-layout';
@@ -21,7 +21,7 @@ export const routes: Routes = [
       { path: 'user', component: User },
       { path: 'livro', component: Livro },
       { path: 'autor', component: Autor },
-      { path: 'clientes', component: Clientes },
+      { path: 'cliente', component: Cliente },
       { path: 'admin', component: Admin, canActivate: [AdminGuard] },
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],

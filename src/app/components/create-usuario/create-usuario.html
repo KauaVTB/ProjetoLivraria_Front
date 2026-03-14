@@ -1,0 +1,35 @@
+<div class="modal-backdrop">
+  <div class="modal">
+    <header class="modal-header">
+      <h3>Novo Usuario</h3>
+      <button type="button" class="close-button" (click)="closeModal()">x</button>
+    </header>
+
+    <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Login
+        <input type="text" formControlName="login" placeholder="Digite o login" />
+      </label>
+
+      <label>
+        Senha
+        <input type="password" formControlName="password" placeholder="Digite a senha" />
+      </label>
+
+      <label>
+        Cargo
+        <select formControlName="role">
+          <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+        </select>
+      </label>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <div class="modal-actions">
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Salvando...' : 'Criar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
